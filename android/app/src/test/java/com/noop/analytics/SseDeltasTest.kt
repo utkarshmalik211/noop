@@ -85,6 +85,11 @@ class SseDeltasTest {
         assertNull(SseDeltas.openAiDelta(payload))
     }
 
+    @Test fun openAiNullContentReturnsNull() {
+        val payload = """{"choices":[{"index":0,"delta":{"content":null,"reasoning_content":"hm"}}]}"""
+        assertNull(SseDeltas.openAiDelta(payload))
+    }
+
     // MARK: - Gemini delta
 
     @Test fun geminiTextDelta() {

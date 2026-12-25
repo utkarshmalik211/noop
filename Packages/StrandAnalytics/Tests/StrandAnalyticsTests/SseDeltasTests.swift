@@ -82,6 +82,11 @@ final class SseDeltasTests: XCTestCase {
         XCTAssertNil(SseDeltas.openAiDelta(payload))
     }
 
+    func testOpenAiNullContentReturnsNil() {
+        let payload = #"{"choices":[{"index":0,"delta":{"content":null,"reasoning_content":"hm"}}]}"#
+        XCTAssertNil(SseDeltas.openAiDelta(payload))
+    }
+
     // MARK: - Gemini delta
 
     func testGeminiTextDelta() {

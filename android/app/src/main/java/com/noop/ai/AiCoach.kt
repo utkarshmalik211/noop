@@ -718,7 +718,7 @@ class AiCoach(
         val firstChoice = json.optJSONArray("choices")?.optJSONObject(0)
         val content = firstChoice
             ?.optJSONObject("message")
-            ?.optString("content")
+            ?.let { it.opt("content") as? String }
             ?.trim()
 
         // Empty assistant content on a 200: some OpenAI-compatible servers (notably a model set by hand
